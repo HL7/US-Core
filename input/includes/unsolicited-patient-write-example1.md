@@ -1,10 +1,10 @@
 
 <!-- includes/unsolicited-patient-write-example1.md -->
-<!-- Unsolicited Patient Write, Example 1: discovery, a 202 held for review, and what a read returns before the review completes. -->
+<!-- Unsolicited Patient Write, Example 1: pre-coordination, run-time verification, a 202 held for review, and what a read returns before the review completes. -->
 
 **Scenario**
 
-A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. She uses an app to check which directive types her provider accepts, then sends the signed PDF. The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
+A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. <span class="bg-success" markdown="1">Her app was configured in advance with the directive types her provider accepts. Before sending the signed PDF, the app verifies that the provider still accepts the living will type.</span><!-- new-content --> The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
 
 The example uses these values:
 
@@ -22,10 +22,17 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 
 ---
 
+<div class="bg-success" markdown="1">
+**Pre-coordination**
 
-**Step 1: The app discovers which directive types the server accepts**
+When the app developer configured the app to work with this provider's server, the developer reviewed the server's published API documentation and mapped each kind of directive the app offers to a type the server accepts.<sup>[§][CONF-WD-07]</sup> For a living will, that is LOINC `86533-7` (Patient Living will) in category LOINC `42348-3` (Advance healthcare directives), both from the [starter set of document types](#starter-set-of-document-types). The patient chooses "living will" in the app; she does not pick a LOINC code. See [Discovery](#discovery).
 
-A patient-facing app cannot negotiate its capabilities with every provider in advance, so runtime discovery matters here in a way it does not for a provider-facing app. The app expands the type value set in the incoming direction to learn what this server accepts on write.<sup>[§][CONF-WD-08]</sup>
+---
+
+**Step 1: The app verifies that the server accepts the living will type**
+
+The type was selected during pre-coordination, so this step does not choose one. It confirms that the server still accepts the pre-coordinated type, for example after a server upgrade, by expanding the type value set in the incoming direction.<sup>[§][CONF-WD-08]</sup>
+</div><!-- new-content -->
 
 ~~~
 GET [base]/ValueSet/$expand?context=http://hl7.org/fhir/us/core/StructureDefinition/us-core-adi-documentreference#DocumentReference.type&contextDirection=incoming
@@ -72,7 +79,7 @@ Accept: application/fhir+json
 }
 ~~~
 
-The living will code the patient selected, `86533-7`, is in the expansion, so the app proceeds. The server's published API documentation covers the same ground for implementers who cannot call `$expand`, including the MIME types it accepts, its size limits, and its review policy for patient submissions.<sup>[§][CONF-WD-07]</sup><sup>[§][CONF-WD-50]</sup>
+<span class="bg-success" markdown="1">The pre-coordinated living will code, `86533-7`, is in the expansion, so the app proceeds. If it were missing, the app would stop rather than choose a different code from the expansion on its own.</span><!-- new-content --> The server's published API documentation covers the same ground for implementers who cannot call `$expand`, including the MIME types it accepts, its size limits, and its review policy for patient submissions.<sup>[§][CONF-WD-07]</sup><sup>[§][CONF-WD-50]</sup>
 
 ---
 

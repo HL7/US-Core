@@ -88,7 +88,9 @@ See the Submission Modes Section below for further guidance and examples.
 
 #### Discovery
 
-For integrated-application workflows (for example, provider-facing apps), capabilities are negotiated while working through integration and runtime advertisement and client discovery is not needed. However, for patient-facing applications, runtime advertisement and client discovery are critical to proper function.
+<div class="bg-success" markdown="1">
+Writing a document requires the client and server to agree on the categories and types the server accepts before the client submits anything. This pre-coordination happens when an app is configured to work with a server, not each time the app connects, and it applies to both provider-facing and patient-facing apps. Run-time discovery, where an app learns at connection time which types a server accepts and selects among them without prior configuration, is out of scope for this guidance. See the experimental [Application Feature Framework](application-feature.html) page for an approach to real-time discovery.
+</div><!-- new-content -->
 
 **Requirements**
 
@@ -98,9 +100,18 @@ For integrated-application workflows (for example, provider-facing apps), capabi
 
 **Guidance**
 
-The rules on this page do not require a server to support any particular category, type, or MIME type. See the [Document Type and Category](#document-type-and-category) below for specific guidance on these parameters. How a Client can determine the note and report types supported by a server using the `ValueSet/$expand` operation is described on the [Clinical Notes](clinical-notes.html#using-expand) page.
+The rules on this page do not require a server to support any particular category, type, or MIME type. See the [Document Type and Category](#document-type-and-category) below for specific guidance on these parameters.
 
-Note that the FHIR R5 based [Application Feature Framework](https://hl7.org/fhir/uv/application-feature/) can also express support and enumerate specific types and categories. A worked example is provided [here](application-feature.html)
+<div class="bg-success" markdown="1">
+* **Pre-coordination**: Someone selects the `category` and `type` codes for each kind of document an app sends, using the server's published API documentation. That can be the app developer, the implementer configuring the connection, or the patient choosing from options the app was configured with. This guidance does not specify which actor makes the selection, only that it happens before the write.
+* **Verification**: A client can use `ValueSet/$expand` with `contextDirection=incoming` to verify that a server still accepts a pre-coordinated type, for example after a server upgrade. It is a check on a type already selected, not a way to select one. How a client uses the `ValueSet/$expand` operation is described on the [Clinical Notes](clinical-notes.html#using-expand) page.
+* **Starter set**: The [starter set of document types](#recommended-types) gives app developers and servers a common place to begin pre-coordination.
+    * A server can support some of these types.
+    * A server can support other types from the [US Core DocumentReference Type] value set, or local type codes accompanied by a value set code as a translation.
+    * For an "unspecified" document whose type cannot be determined, the [US Core DocumentReference Type] value set includes the HL7 v3 NullFlavor code `UNK` (unknown).
+
+  For more details, see [Document Type and Category](#document-type-and-category).
+</div><!-- new-content -->
 
 ---
 
@@ -142,7 +153,7 @@ The `DocumentReference.type` and `DocumentReference.category` elements are neces
 * Server documents the specific `type` codes for each supported `category` such that a patient is capable of selecting appropriate content. A server is not expected to accept categories and types it does not natively support.
 * Because `type` and `category` are CodeableConcept datatypes, clients might populate the specific advertised coding and include the other codes in the same coding array as translations.
 
-The codes listed in this section are a **starter set of recommendations, not conformance requirements.** A server might use some of them or support codes that do not appear here. Actual support is established by what a server documents and advertises.
+The codes listed in this section are a **starter set of recommendations, not conformance requirements.** <span class="bg-success" markdown="1">The starter set is a common place for clients and servers to begin pre-coordination.</span><!-- new-content --> A server might use some of them or support codes that do not appear here. Actual support is established by what a server documents and advertises.
 
 ###### Recommended Categories
 
@@ -158,6 +169,8 @@ The recommended categories below address what the document is for which drives r
 |3|`medical-history`|`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`|Medical History|Purpose - Medical History|
 |4|`insurance-document`|`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`|Insurance or Coverage related documentation|Purpose - Insurance or Coverage related documentation|
 |5|`identity-document`|`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`|Identity documentation|Purpose - Identity documentation|
+|<span class="bg-success" markdown="1">6</span><!-- new-content -->|<span class="bg-success" markdown="1">`patient-summary`</span><!-- new-content -->|<span class="bg-success" markdown="1">`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`</span><!-- new-content -->|<span class="bg-success" markdown="1">Patient Summary</span><!-- new-content -->|<span class="bg-success" markdown="1">Purpose - Patient Summary</span><!-- new-content -->|
+|<span class="bg-success" markdown="1">7</span><!-- new-content -->|<span class="bg-success" markdown="1">`administrative-document`</span><!-- new-content -->|<span class="bg-success" markdown="1">`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`</span><!-- new-content -->|<span class="bg-success" markdown="1">Administrative Document</span><!-- new-content -->|<span class="bg-success" markdown="1">Purpose - Administrative Document</span><!-- new-content -->|
 {:.grid}
 
 <!-- |6|`structured-document`|`http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category`|Structured Document|Structure - Structured Document|
@@ -170,24 +183,54 @@ The recommended categories below address what the document is for which drives r
 
 The US Core DocumentReference Profile `DocumentReference.type` has a required binding to the [US Core DocumentReference Type] value set, which is composed of [LOINC document types](https://loinc.org/kb/users-guide/document-ontology) plus the concept "unknown". (the US Core ADI DocumentReference Profile [Advance Healthcare Directive Categories] value set is a subset).
 
-The recommended types below are grouped by category.
-
-
+<span class="bg-success" markdown="1">The recommended types are a starter set, grouped by category below and listed in full in the [Starter Set of Document Types](#starter-set-of-document-types) table. Clients and servers can use some of these types, other types from the [US Core DocumentReference Type] value set, or local type codes.</span><!-- new-content -->
 
 - **Category `clinical-note`:** The [US Core Clinical Notes](clinical-notes.html) page defines the eleven *Common Clinical Notes* types. For other note types, use codes from the [US Core DocumentReference Type] value set.
 
 - **Category LOINC `42348-3` (Advance healthcare directives):** Use LOINC codes drawn from the [Advance Healthcare Directive Document Types Grouper] value set.
 
-- **Categories `medical-history`, `insurance-document`, and `identity-document`:** Supported types are established entirely through server advertisement and are drawn from the [US Core DocumentReference Type] value set.
+- <span class="bg-success" markdown="1">**Category `patient-summary`:** Use for documents that summarize a patient's record, such as a Continuity of Care Document (CCD) or an International Patient Summary (IPS).</span><!-- new-content -->
 
-  For example:
+- **Categories `medical-history`, `insurance-document`, `identity-document`<span class="bg-success" markdown="1">, and `administrative-document`</span><!-- new-content -->:** Supported types are established entirely through server <span class="bg-success" markdown="1">documentation and pre-coordination</span><!-- new-content --> and are drawn from the [US Core DocumentReference Type] value set.
 
-    | Category | Code | Display |
-    | --- | --- | --- |
-    | `insurance-document` / `identity-document` | `64290-0` | Health insurance card |
-    | `medical-history` | `73985-4` | Exercise activity |
-    | `medical-history` | `55424-6` | Calories burned in unspecified time by Pedometer |
-    {:.grid}
+<div class="bg-success" markdown="1">
+<span id="starter-set-of-document-types"></span>**Starter Set of Document Types**
+
+| # | Document Kind | Category | Type Code (LOINC) | LOINC Display | MIME Type(s) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Insurance Card | `insurance-document` / `identity-document` | `64290-0` | Health insurance card | `image/jpeg` `image/png` `application/pdf` |
+| 2 | Insurance Document | `insurance-document` | `64291-8` | Health insurance-related form | `application/pdf` |
+| 3 | Photo ID | `identity-document` | `72170-4` | Photographic image | `image/jpeg` `image/png` `application/pdf` |
+| 4 | Headshot | `identity-document` | `72170-4` | Photographic image | `image/jpeg` `image/png` |
+| 5 | Wound Image | `medical-history` | `96184-7` | Wound care management Photographic image | `image/jpeg` `image/png` |
+| 6 | Check-in Form | `administrative-document` | `107904-5` | Administrative information | `application/pdf` |
+| 7 | Continuity of Care Document (CCD) | `patient-summary` | `34133-9` | Summary of episode note | `application/xml` |
+| 8 | International Patient Summary (IPS) | `patient-summary` | `60591-5` | Patient summary Document | `application/fhir+json` `application/fhir+xml` `application/xml` |
+| 9 | Consent Form | `administrative-document` | `59284-0` | Consent Document | `application/pdf` |
+| 10 | Medical Records | `medical-history` | `11503-0` | Medical records | `application/pdf` |
+| 11 | Study Report | `medical-history` | `47045-0` | Study report | `application/pdf` |
+| 12 | Exercise Activity | `medical-history` | `51855-5` | Patient Note | `application/pdf` |
+| 13 | Consultation Note | `clinical-note` | `11488-4` | Consult note | `application/pdf` |
+| 14 | Discharge Summary | `clinical-note` | `18842-5` | Discharge summary | `application/pdf` |
+| 15 | History and Physical | `clinical-note` | `34117-2` | History and physical note | `application/pdf` |
+| 16 | Procedure Note | `clinical-note` | `28570-0` | Procedure note | `application/pdf` |
+| 17 | Progress Note | `clinical-note` | `11506-3` | Progress note | `application/pdf` |
+| 18 | Imaging Narrative | `clinical-note` | `18748-4` | Diagnostic imaging study | `application/pdf` |
+| 19 | Laboratory Report Narrative | `clinical-note` | `11502-2` | Laboratory report | `application/pdf` |
+| 20 | Pathology Report Narrative | `clinical-note` | `11526-1` | Pathology study | `application/pdf` |
+| 21 | Referral Note | `clinical-note` | `57133-1` | Referral note | `application/pdf` |
+| 22 | Surgical Operation Note | `clinical-note` | `11504-8` | Surgical operation note | `application/pdf` |
+| 23 | Nurse Note | `clinical-note` | `34746-8` | Nurse Note | `application/pdf` |
+| 24 | Advance Directive | LOINC `42348-3` | `42348-3` | Advance healthcare directives | `application/pdf` |
+| 25 | Mental Health Advance Directive | LOINC `42348-3` | `104144-1` | Mental health Advance directives | `application/pdf` |
+| 26 | Power of Attorney | LOINC `42348-3` | `64298-3` | Power of attorney | `application/pdf` |
+| 27 | Personal Advance Care Plan | LOINC `42348-3` | `81334-5` | Patient Personal advance care plan | `application/pdf` |
+| 28 | Living Will | LOINC `42348-3` | `86533-7` | Patient Living will | `application/pdf` |
+| 29 | Power of Attorney and Living Will | LOINC `42348-3` | `92664-2` | Power of attorney and Living will | `application/pdf` |
+| 30 | Do Not Resuscitate | LOINC `42348-3` | `84095-9` | Do not resuscitate | `application/pdf` |
+| 31 | Portable Medical Order | LOINC `42348-3` | `93037-0` | Portable medical order form | `application/pdf` |
+{:.grid}
+</div><!-- new-content -->
 
 ###### When No Standard Type Code Exists
 
@@ -202,6 +245,8 @@ Alternatively, to satisfy the required binding, a locally-defined coding can be 
 | `medical-history` | 11503-0 | Medical records |
 | `medical-history` | 47045-0 | Study report |
 {:.grid}
+
+<span class="bg-success" markdown="1">When the type of a document cannot be determined, an "unspecified" document can use the HL7 v3 NullFlavor code `UNK` (unknown) from `http://terminology.hl7.org/CodeSystem/v3-NullFlavor`, which the [US Core DocumentReference Type] value set includes. A server that accepts `UNK` publishes the categories it accepts it for and how it handles these submissions, for example by routing them to a review queue.</span><!-- new-content -->
 
 ###### Type Granularity and Mapping
 
@@ -450,20 +495,27 @@ DocumentReference Elements:
 Example: *A provider asks a patient to send weekly activity reports from her fitness tracker, and the patient's app submits each report in response to that request.*
 
 
+<div class="bg-success" markdown="1">
 <div class="mermaid">
 sequenceDiagram
     actor Clinician
     actor Patient
     participant Server as Provider FHIR Server
     participant App as Patient App
+    Note over App,Server: Pre-coordination at app configuration:<br/>developer maps app document types to server types
     Note over Clinician,Server: Clinician orders weekly<br/>activity reports in the EHR
     Patient->>App: Open app
     App->>Server: GET ServiceRequest?patient=[id]&code=[code]
     Server-->>App: Active ServiceRequest
+    opt Verify the pre-coordinated type
+      App->>Server: GET ValueSet/$expand (DocumentReference types, incoming)
+      Server-->>App: Accepted document types
+    end
     App->>Server: POST DocumentReference (context.related to ServiceRequest)
     Server-->>App: 201 Created, Location
     Note over Server: Available to the requesting provider
 </div>
+</div><!-- new-content -->
 
 <!-- [Solicited Patient Write Example](https://hackmd.io/OCxcppCoTYKqfkbn5UBPMQ) -->
 
@@ -502,18 +554,22 @@ DocumentReference Elements:
 
 Example 1: *A patient uses an app to send her advance directive, prepared by her attorney, to her provider as a PDF.*
 
+<div class="bg-success" markdown="1">
 <div class="mermaid">
 sequenceDiagram
     actor Patient
     participant App as Patient App
     participant Server as Provider FHIR Server
+    Note over App,Server: Pre-coordination at app configuration:<br/>developer maps app document types to server types
     Patient->>App: Select living will PDF
     App->>Server: GET ValueSet/$expand (ADI document types, incoming)
     Server-->>App: Accepted ADI document types
+    Note over App: Verify the pre-coordinated<br/>living will type is accepted
     App->>Server: POST DocumentReference
     Server-->>App: 202 Accepted
     Note over Server: Held for staff review before filing
 </div>
+</div><!-- new-content -->
 
 <!-- [Unsolicited Patient Write Example 1](https://hackmd.io/84hr95EWQlKmP_fcdzEy9Q) -->
 
