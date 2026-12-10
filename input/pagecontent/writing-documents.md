@@ -64,8 +64,9 @@ Servers accept only the documents that the organization will actually process or
 * Servers **SHALL** support `create` for `DocumentReference`.<sup>[§][CONF-WD-01]</sup>
 * Servers **SHALL** only accept documents that the organization can and intends to process or review.<sup>[§][CONF-WD-02]</sup>
 * Servers **SHALL NOT** document support for a `DocumentReference` category or type that the organization cannot or does not intend to process or review.<sup>[§][CONF-WD-03]</sup>
-* Servers **SHALL** respond `201 Created` with a `Location` header when the document is available on return.<sup>[§][CONF-WD-04]</sup>
-* Servers **SHALL** respond `202 Accepted` when it is held for review.<sup>[§][CONF-WD-05]</sup>
+* <span class="bg-success" markdown="1">Servers **SHALL** respond to a successful `create` with either `201 Created` or `202 Accepted`.</span><!-- new-content --><sup>[§][CONF-WD-76]</sup>
+* Servers **SHALL** respond `201 Created` with a `Location` header when the document is available <span class="bg-success" markdown="1">through read</span><!-- new-content --> on return.<sup>[§][CONF-WD-04]</sup>
+* Servers **SHALL** respond `202 Accepted` when <span class="bg-success" markdown="1">the server accepts the document but it is not available through read on return</span><!-- new-content -->.<sup>[§][CONF-WD-05]</sup>
 * Servers **SHOULD** return an `OperationOutcome` on failed writes.<sup>[§][CONF-WD-06]</sup>
 
 
@@ -73,14 +74,22 @@ Servers accept only the documents that the organization will actually process or
 
 "Process or review" includes filing an insurance card, routing a document to a later review queue, and rejecting content the deployment cannot handle. A person does not need to inspect every submission. See the [Document Type and Category](#document-type-and-category) below for specific guidance on categories and types.
 
-Whether the server returns a `201 Created` or a `202 Accepted` depends on the Submission mode:
+<div class="bg-success" markdown="1">
+Whether a document is available on return depends on the server's business rules, not only on the submission mode. A server might hold a document for review, cosign, routing, or reconciliation before it becomes available, and returns `202 Accepted` in that case.
 
-| Submission Mode | Response | Available through read and search |
+These response codes apply to a successful write. A server rejects a write that fails its business rules, authorization, supported types, or size limits with the appropriate `4xx` code and an `OperationOutcome`.
+
+"Available through read and search" means available to readers whose authorization permits it.
+
+The response a client can typically expect depends on the submission mode:
+
+| Submission Mode | Typical Response | Available through read and search |
 | --- | --- | --- |
-| Provider Write (always solicited) | `201 Created` | Immediately |
-| Patient Solicited | `201 Created` | Immediately |
-| Patient Unsolicited | `201 Created` or `202 Accepted` | Server policy |
+| Provider Write (always solicited) | `201 Created` (`202 Accepted` when business rules hold the document) | On return, unless held |
+| Patient Solicited | `201 Created` (`202 Accepted` when business rules hold the document) | On return, unless held |
+| Patient Unsolicited | `201 Created` or `202 Accepted` | Per the documented review policy |
 {:.grid}
+</div><!-- new-content -->
 
 See the Submission Modes Section below for further guidance and examples.
 
@@ -401,8 +410,7 @@ Every rule on this page applies to all three submission modes unless it appears 
 
 | Key | Rule | Actor | Provider Write | Solicited Patient Write | Unsolicited Patient Write |
 | --- | --- | --- | --- | --- | --- |
-| [CONF-WD-04], [CONF-WD-05] | Response on a successful write | Server | `201 Created` | `201 Created` | `201 Created` or `202 Accepted` by documented policy |
-| [CONF-WD-40], [CONF-WD-44] | Make the document available through read and search without further action | Server | **SHALL** | **SHALL** | Server policy |
+| <span class="bg-success" markdown="1">[CONF-WD-76]</span><!-- new-content --> | <span class="bg-success" markdown="1">Respond to a successful write with `201 Created` or `202 Accepted`</span><!-- new-content --> | Server | <span class="bg-success" markdown="1">Typically `201 Created` (`202 Accepted` when business rules hold the document)</span><!-- new-content --> | <span class="bg-success" markdown="1">Typically `201 Created` (`202 Accepted` when business rules hold the document)</span><!-- new-content --> | <span class="bg-success" markdown="1">`201 Created` or `202 Accepted` per the documented review policy</span><!-- new-content --> |
 | [CONF-WD-50] | Document the review policy for patient submissions | Server | n/a | n/a | **SHALL** |
 | [CONF-WD-39] | Support `user/DocumentReference.c` or `system/DocumentReference.c`, or category-specific version(s) such as `user/DocumentReference.c?category=clinical-note` | Server | **SHALL** | n/a | n/a |
 | [CONF-WD-41], [CONF-WD-51], [CONF-WD-70] | Support `patient/DocumentReference.c`, or category-specific version(s) such as `patient/DocumentReference.c?category=clinical-note` | Server | n/a | **SHALL** | **SHALL** |
@@ -420,7 +428,7 @@ Every rule on this page applies to all three submission modes unless it appears 
 
 **Reading this table**
 
-* "Server policy" means the page sets no conformance verb and leaves the behavior to documented server policy. "Guidance" means the page offers guidance for that mode but states no conformance verb. "n/a" means the page states no rule for that mode.
+* "Guidance" means the page offers guidance for that mode but states no conformance verb. "n/a" means the page states no rule for that mode.
 * A category-specific scope can be supported in place of any create scope listed. See [SMART Scopes](#smart-scopes).
 * A rule's own preconditions stay in its statement text in the [Conformance Requirements](#conformance-requirements) tables - for example, the `.u` scopes are required only of a server that allows status correction or replacement.
 
@@ -434,7 +442,7 @@ Authorization:
 - Scopes: servers **SHALL** support FHIR RESTful create using `<user|system>/DocumentReference.c`, or category-specific version(s) such as `<user|system>/DocumentReference.c?category=clinical-note`.<sup>[§][CONF-WD-39]</sup>
 
 FHIR RESTful API:
-- Servers **SHALL** make the document available through read and search without further action. The response is always `201`.<sup>[§][CONF-WD-40]</sup>
+- <span class="bg-success" markdown="1">A provider-authored document is typically available through read and search on return, and the server responds `201 Created`. A server responds `202 Accepted` when its business rules hold the document, for example pending cosign or routing. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
 
 DocumentReference Elements:
 - The `launch/encounter` parameter that an app includes in its SMART authorization request is a candidate value for `context.encounter`.
@@ -442,6 +450,7 @@ DocumentReference Elements:
 Example: *A cardiologist uses an analytics app launched from the EHR to save a PDF trend report to a patient's record.*
 
 
+<div class="bg-success" markdown="1">
 <div class="mermaid">
 sequenceDiagram
   actor Clinician
@@ -452,11 +461,17 @@ sequenceDiagram
   App->>EHR: Authorize (user/DocumentReference.c)
   EHR-->>App: Access token with patient and encounter context
   App->>EHR: POST DocumentReference (application/pdf)
-  EHR-->>App: 201 Created, Location
-  App->>EHR: GET DocumentReference?patient=[id]
-  EHR-->>App: Bundle including the new report
-  Note over EHR: The report is also available in the patient's chart
+  alt Available on return
+    EHR-->>App: 201 Created, Location
+    App->>EHR: GET DocumentReference?patient=[id]
+    EHR-->>App: Bundle including the new report
+    Note over EHR: The report is also available in the patient's chart
+  else Held by business rules (for example, pending cosign)
+    EHR-->>App: 202 Accepted
+    Note over EHR: Available after the hold clears
+  end
 </div>
+</div><!-- new-content -->
 
 <!-- [Provider Write Example](https://hackmd.io/du8wR0xiSCKQwaHg3M88Sw) -->
 
@@ -475,7 +490,7 @@ Authorization:
 FHIR RESTful API:
 
 - Servers **SHALL** make the `ServiceRequest` resources with the patient as `performer` available through read and search.<sup>[§][CONF-WD-43]</sup>
-- Servers **SHALL** make the document available through read and search without further action. The response is `201`.<sup>[§][CONF-WD-44]</sup>
+- <span class="bg-success" markdown="1">Because the provider requested the document, servers typically make it available through read and search on return and respond `201 Created`. A server responds `202 Accepted` when its business rules hold the document. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
 
 
 ServiceRequest Elements:
@@ -512,8 +527,13 @@ sequenceDiagram
       Server-->>App: Accepted document types
     end
     App->>Server: POST DocumentReference (context.related to ServiceRequest)
-    Server-->>App: 201 Created, Location
-    Note over Server: Available to the requesting provider
+    alt Available on return
+      Server-->>App: 201 Created, Location
+      Note over Server: Available to the requesting provider
+    else Held by business rules
+      Server-->>App: 202 Accepted
+      Note over Server: Available after the hold clears
+    end
 </div>
 </div><!-- new-content -->
 
@@ -529,7 +549,7 @@ A patient-facing app sends a document to the patient's provider without a specif
 
 Business Rules:
 
-- Availability through read and search is based on server policy.
+- <span class="bg-success" markdown="1">Availability through read and search, and therefore whether the server responds `201 Created` or `202 Accepted`, follows the server's documented review policy. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
 
 Discovery:
 
@@ -538,10 +558,6 @@ Discovery:
 Authorization:
 
 - Scopes: servers **SHALL** support `patient/DocumentReference.c`, or category-specific version(s) such as `patient/us-core-documentreference-category|clinical-note`.<sup>[§][CONF-WD-51]</sup>
-
-FHIR RESTful API:
-
-- The response is `201` or `202` depending on documented server policy.
 
 DocumentReference Elements:
 
@@ -552,7 +568,7 @@ DocumentReference Elements:
 - `DocumentReference.author` is the patient. The `launch/patient` parameter that an app includes in its SMART authorization request is a candidate value for this element.
 - The [DocumentReference Attestor R5 Extension] can also be supported for specific document types like living wills.
 
-Example 1: *A patient uses an app to send her advance directive, prepared by her attorney, to her provider as a PDF.*
+Example 1: *A patient uses an app to send her advance directive, prepared by her attorney, to her provider as a PDF. <span class="bg-success" markdown="1">The server holds it for staff review and responds `202 Accepted`.</span><!-- new-content -->*
 
 <div class="bg-success" markdown="1">
 <div class="mermaid">
@@ -575,7 +591,7 @@ sequenceDiagram
 
 {% include examplebutton.html example="unsolicited-patient-write-example1" b_title = "Click Here To See the Unsolicited Patient Write Example 1" %}
 
-Example 2: *Before a checkup, a patient uses his provider's portal app to send a photo of his new insurance card.*
+Example 2: *Before a checkup, a patient uses his provider's portal app to send a photo of his new insurance card. <span class="bg-success" markdown="1">The server files it for registration staff on receipt and responds `201 Created`.</span><!-- new-content -->*
 
 <div class="mermaid">
 sequenceDiagram
@@ -593,7 +609,7 @@ sequenceDiagram
 {% include examplebutton.html example="unsolicited-patient-write-example2" b_title = "Click Here To See the Unsolicited Patient Write Example 2" %}
 
 
-Example 3 (Patient Mediated Write): *A patient forwards a discharge summary from another hospital. The hospital is the author, and the document was written a month before it was sent.*
+Example 3 (Patient Mediated Write): *A patient forwards a discharge summary from another hospital. The hospital is the author, and the document was written a month before it was sent. <span class="bg-success" markdown="1">The server holds it for clinician review and responds `202 Accepted`.</span><!-- new-content -->*
 
 <div class="mermaid">
 sequenceDiagram
@@ -734,7 +750,7 @@ Apps need write permission for `DocumentReference`. SMART scopes allow access pe
 * **Key** - the requirement key, `CONF-WD-NN`. It is the anchor target of the <sup>&sect;</sup> footnote marker that follows the statement where it is written on this page.
 * **Mode** - `ALL` applies to every submission mode. `PROV` [Provider Write](#provider-write), `SPAT` [Solicited Patient Write](#solicited-patient-write), `UPAT` [Unsolicited Patient Write](#unsolicited-patient-write), `PAT` both patient modes. A statement in a general section is `ALL` unless it is scoped tighter.
 * **Conformance** - the RFC 2119 verb as written in the statement.
-* **Conditional** - <span style="color:green; font-size:1.5em">&#10004;</span> marks a statement with a precondition in its text, for example "when it is held for review". A "-" means the statement applies whenever its mode applies.
+* **Conditional** - <span style="color:green; font-size:1.5em">&#10004;</span> marks a statement with a precondition in its text, for example "when the document is available through read on return". A "-" means the statement applies whenever its mode applies.
 * &dagger; - the statement sits in an unresolved block on this page and is not settled.
 
 <!-- ========================================================
@@ -784,7 +800,7 @@ writing_documents_requirements.csv columns:
 - conformance: the RFC 2119 verb as written in the statement: SHALL,
   SHALL NOT, SHOULD, MAY.
 - conditionality: "Yes" when the statement carries a precondition in its
-  text, for example "when it is held for review".
+  text, for example "when the document is available through read on return".
 - requirement: a direct quote of the statement from this page. Markdown.
   Reference-style links are expanded to inline links, because the cell is
   rendered on its own by markdownify and link-list.md is not in scope.

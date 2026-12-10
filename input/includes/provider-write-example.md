@@ -241,7 +241,7 @@ Every value in the submission comes from the launch context or from the report i
 
 **Step 6: The EHR accepts the document**
 
-A Provider Write is always solicited, so the response is `201 Created` with a `Location` header and the document is available through read and search without further action.<sup>[§][CONF-WD-04]</sup><sup>[§][CONF-WD-40]</sup> The `ETag` and `Last-Modified` headers are not required by this page; base FHIR asks a server to return them on a [create]({{site.data.fhir.path}}http.html#create) when it supports versioning.
+<span class="bg-success" markdown="1">The report is available through read on return, so the response is `201 Created` with a `Location` header.</span><!-- new-content --><sup>[§][CONF-WD-04]</sup> <span class="bg-success" markdown="1">Had the EHR's business rules held the report, for example pending cosign, the response would be `202 Accepted`.</span><!-- new-content --><sup>[§][CONF-WD-05]</sup> The `ETag` and `Last-Modified` headers are not required by this page; base FHIR asks a server to return them on a [create]({{site.data.fhir.path}}http.html#create) when it supports versioning.
 
 ~~~http
 HTTP/1.1 201 Created
