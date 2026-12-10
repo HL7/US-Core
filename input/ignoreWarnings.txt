@@ -305,6 +305,6 @@ INFORMATION: Observation/accommodation-wheelchair: Observation.value.ofType(stri
 
 INFORMATION: Observation/satO2-fiO2: Observation.code: This CodeableConcept has the codes http://loinc.org#2708-6 and urn:iso:std:iso:11073:10101#150456, but the ConceptMap http://loinc.org/cm/mdc maps http://loinc.org#2708-6 to 150324. Check that these codes belong together
 
-# 78. === These scripts were created and used by the editors for building and checking US Core's source content. They will be moved to a new location outside this IG's repository.
+# 78. === These scripts were created and used by the editors for building and checking US Core's source content. They will be moved to a new location outside this IG's repository. ===
 
 The IG's repository has 5 scripts or programs in sub-folders: tools/check_liquid.sh, tools/genonce.bat, tools/publish.sh, tools/pullcheck.sh, tools/push_to_autobuild.sh. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository

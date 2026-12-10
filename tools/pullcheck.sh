@@ -25,7 +25,18 @@ echo "==========================================================================
 echo ""
 
 git fetch
-changed_files=$(git diff --name-status ...origin)
+# Compare against THIS branch's upstream, not origin/HEAD. A bare "origin"
+# resolves to refs/remotes/origin/HEAD (normally origin/master), so on any
+# other branch the old form diffed the branch against master and listed every
+# commit made on master since the fork point.
+upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)
+if [ -z "$upstream" ]; then
+  echo "!!  no upstream configured for $(git rev-parse --abbrev-ref HEAD) - nothing to compare"
+  exit 1
+fi
+echo "=== branch $(git rev-parse --abbrev-ref HEAD)  vs  upstream $upstream ==="
+echo ""
+changed_files=$(git diff --name-status "...$upstream")
 # changed_files=$(git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD)
 # Git status codes
 statuses="M A D R C U T"
@@ -33,7 +44,12 @@ for file in $changed_files; do  #The unquoted $changed_files triggers word split
   if [[ " $statuses " =~ " $file " ]]; then
     status_code=$file
   elif [[ $file == input/resources/*.json ]]; then
-      if ! echo "$changed_files" | grep -q "^${file%.json}.yaml"; then
+      # YAML sources live in a sibling dir with a .yml extension, e.g.
+      # input/resources/foo.json <-> input/resources-yaml/foo.yml. The old
+      # pattern looked for input/resources/foo.yaml and anchored at "^", which
+      # can never match a "M<TAB>path" --name-status line, so this always fired.
+      yaml_file="input/resources-yaml/$(basename "${file%.json}").yml"
+      if ! echo "$changed_files" | grep -qF "$yaml_file"; then
           echo ""
           echo "⚠️  $file was edited directly! (status code = $status_code)"
           echo "    ℹ️  to reconcile with the YAML file pull and overwrite the YAML in resources-yaml"

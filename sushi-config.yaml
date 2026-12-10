@@ -254,11 +254,6 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
   # path-resource:
   #   - input/resources
   #   - fsh-generated/resources
-  path-pages:
-    - input/pagecontent
-    - input/intro-notes
-    # - fsh-generated/includes
-    #- input/summaries
   path-liquid: input/liquid
     # path-data: input/examples # A relative path in which data files can be found (will go in _data for Jekyll).
   active-tables: false
