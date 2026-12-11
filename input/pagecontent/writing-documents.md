@@ -201,36 +201,35 @@ The US Core DocumentReference Profile `DocumentReference.type` has a required bi
 | 3 | Photo ID | `identity-document` | `72170-4` | Photographic image | `image/jpeg` `image/png` `application/pdf` |
 | 4 | Driver License | `identity-document` | `53245-7` | Driver license | `image/jpeg` `image/png` `application/pdf` |
 | 5 | Birth Certificate | `identity-document` | `71230-7` | Birth certificate | `image/jpeg` `image/png` `application/pdf` |
-| 6 | Headshot | `identity-document` | `72170-4` | Photographic image | `image/jpeg` `image/png` |
-| 7 | Wound Image | `medical-history` | `96184-7` | Wound care management Photographic image | `image/jpeg` `image/png` |
-| 8 | Check-in Form | `administrative-document` | `107904-5` | Administrative information | `application/pdf` |
-| 9 | Continuity of Care Document (CCD) | `patient-summary` | `34133-9` | Summary of episode note | `application/xml` |
-| 10 | International Patient Summary (IPS) | `patient-summary` | `60591-5` | Patient summary Document | `application/fhir+json` `application/fhir+xml` `application/xml` |
-| 11 | Consent Form | `administrative-document` | `59284-0` | Consent Document | `application/pdf` |
-| 12 | Medical Records | `medical-history` | `11503-0` | Medical records | `application/pdf` |
-| 13 | Medical History Form | `medical-history` | `64285-0` | Medical history screening form | `application/pdf` |
-| 14 | Study Report | `medical-history` | `47045-0` | Study report | `application/pdf` |
-| 15 | Exercise Activity | `medical-history` | `51855-5` | Patient Note<sup>1</sup> | `application/pdf` |
-| 16 | Message Attachment | `medical-history` | `103140-0` | Personal health attachment Document<sup>1</sup> | `image/jpeg` `image/png` `application/pdf` |
-| 17 | Consultation Note | `clinical-note` | `11488-4` | Consult note | `application/pdf` |
-| 18 | Discharge Summary | `clinical-note` | `18842-5` | Discharge summary | `application/pdf` |
-| 19 | History and Physical | `clinical-note` | `34117-2` | History and physical note | `application/pdf` |
-| 20 | Procedure Note | `clinical-note` | `28570-0` | Procedure note | `application/pdf` |
-| 21 | Progress Note | `clinical-note` | `11506-3` | Progress note | `application/pdf` |
-| 22 | Imaging Narrative | `clinical-note` | `18748-4` | Diagnostic imaging study | `application/pdf` |
-| 23 | Laboratory Report Narrative | `clinical-note` | `11502-2` | Laboratory report | `application/pdf` |
-| 24 | Pathology Report Narrative | `clinical-note` | `11526-1` | Pathology study | `application/pdf` |
-| 25 | Referral Note | `clinical-note` | `57133-1` | Referral note | `application/pdf` |
-| 26 | Surgical Operation Note | `clinical-note` | `11504-8` | Surgical operation note | `application/pdf` |
-| 27 | Nurse Note | `clinical-note` | `34746-8` | Nurse Note | `application/pdf` |
-| 28 | Advance Directive | LOINC `42348-3` | `42348-3` | Advance healthcare directives | `application/pdf` |
-| 29 | Mental Health Advance Directive | LOINC `42348-3` | `104144-1` | Mental health Advance directives | `application/pdf` |
-| 30 | Power of Attorney | LOINC `42348-3` | `64298-3` | Power of attorney | `application/pdf` |
-| 31 | Personal Advance Care Plan | LOINC `42348-3` | `81334-5` | Patient Personal advance care plan | `application/pdf` |
-| 32 | Living Will | LOINC `42348-3` | `86533-7` | Patient Living will | `application/pdf` |
-| 33 | Power of Attorney and Living Will | LOINC `42348-3` | `92664-2` | Power of attorney and Living will | `application/pdf` |
-| 34 | Do Not Resuscitate | LOINC `42348-3` | `84095-9` | Do not resuscitate | `application/pdf` |
-| 35 | Portable Medical Order | LOINC `42348-3` | `93037-0` | Portable medical order form | `application/pdf` |
+| 6 | Wound Image | `medical-history` | `96184-7` | Wound care management Photographic image | `image/jpeg` `image/png` |
+| 7 | Check-in Form | `administrative-document` | `107904-5` | Administrative information | `application/pdf` |
+| 8 | Continuity of Care Document (CCD) | `patient-summary` | `34133-9` | Summary of episode note | `application/xml` |
+| 9 | International Patient Summary (IPS) | `patient-summary` | `60591-5` | Patient summary Document | `application/fhir+json` `application/fhir+xml` `application/xml` |
+| 10 | Consent Form | `administrative-document` | `59284-0` | Consent Document | `application/pdf` |
+| 11 | Medical Records | `medical-history` | `11503-0` | Medical records | `application/pdf` |
+| 12 | Medical History Form | `medical-history` | `64285-0` | Medical history screening form | `application/pdf` |
+| 13 | Study Report | `medical-history` | `47045-0` | Study report | `application/pdf` |
+| 14 | Exercise Activity | `medical-history` | `51855-5` | Patient Note<sup>1</sup> | `application/pdf` |
+| 15 | Message Attachment | `medical-history` | `103140-0` | Personal health attachment Document<sup>1</sup> | `image/jpeg` `image/png` `application/pdf` |
+| 16 | Consultation Note | `clinical-note` | `11488-4` | Consult note | `application/pdf` |
+| 17 | Discharge Summary | `clinical-note` | `18842-5` | Discharge summary | `application/pdf` |
+| 18 | History and Physical | `clinical-note` | `34117-2` | History and physical note | `application/pdf` |
+| 19 | Procedure Note | `clinical-note` | `28570-0` | Procedure note | `application/pdf` |
+| 20 | Progress Note | `clinical-note` | `11506-3` | Progress note | `application/pdf` |
+| 21 | Imaging Narrative | `clinical-note` | `18748-4` | Diagnostic imaging study | `application/pdf` |
+| 22 | Laboratory Report Narrative | `clinical-note` | `11502-2` | Laboratory report | `application/pdf` |
+| 23 | Pathology Report Narrative | `clinical-note` | `11526-1` | Pathology study | `application/pdf` |
+| 24 | Referral Note | `clinical-note` | `57133-1` | Referral note | `application/pdf` |
+| 25 | Surgical Operation Note | `clinical-note` | `11504-8` | Surgical operation note | `application/pdf` |
+| 26 | Nurse Note | `clinical-note` | `34746-8` | Nurse Note | `application/pdf` |
+| 27 | Advance Directive | LOINC `42348-3` | `42348-3` | Advance healthcare directives | `application/pdf` |
+| 28 | Mental Health Advance Directive | LOINC `42348-3` | `104144-1` | Mental health Advance directives | `application/pdf` |
+| 29 | Power of Attorney | LOINC `42348-3` | `64298-3` | Power of attorney | `application/pdf` |
+| 30 | Personal Advance Care Plan | LOINC `42348-3` | `81334-5` | Patient Personal advance care plan | `application/pdf` |
+| 31 | Living Will | LOINC `42348-3` | `86533-7` | Patient Living will | `application/pdf` |
+| 32 | Power of Attorney and Living Will | LOINC `42348-3` | `92664-2` | Power of attorney and Living will | `application/pdf` |
+| 33 | Do Not Resuscitate | LOINC `42348-3` | `84095-9` | Do not resuscitate | `application/pdf` |
+| 34 | Portable Medical Order | LOINC `42348-3` | `93037-0` | Portable medical order form | `application/pdf` |
 {:.grid}
 
 <sup>1</sup> `51855-5` Patient Note is for content the patient wrote, such as an activity report or a symptom diary. `103140-0` Personal health attachment Document is for a file the patient supplies but did not write, such as an attachment to a portal message, when no more specific type applies.
