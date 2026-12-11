@@ -4,7 +4,7 @@
 
 **Scenario**
 
-A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. <span class="bg-success" markdown="1">Her app was configured in advance with the directive types her provider accepts. Before sending the signed PDF, the app verifies that the provider still accepts the living will type.</span><!-- new-content --> The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
+A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. <span class="bg-success" markdown="1">Her app was configured in advance with the directive types her provider accepts. Before sending the signed PDF, the app verifies that the provider's deployed server accepts the living will type.</span><!-- new-content --> The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
 
 The example uses these values:
 
@@ -25,13 +25,13 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 <div class="bg-success" markdown="1">
 **Pre-coordination**
 
-When the app developer configured the app to work with this provider's server, the developer reviewed the server's published API documentation and mapped each kind of directive the app offers to a type the server accepts.<sup>[§][CONF-WD-07]</sup> For a living will, that is LOINC `86533-7` (Patient Living will) in category LOINC `42348-3` (Advance healthcare directives), both from the [starter set of document types](#starter-set-of-document-types). The patient chooses "living will" in the app; she does not pick a LOINC code. See [Discovery](#discovery).
+When the app developer configured the app to work with this provider's server, the developer reviewed the server's published API documentation and mapped each kind of directive the app offers to a type the server accepts.<sup>[§][CONF-WD-07]</sup> For a living will, that is LOINC `86533-7` (Patient Living will) in category LOINC `42348-3` (Advance healthcare directives), both from the [starter set of document types](#starter-set-of-document-types). The patient chooses "living will" in the app; she does not pick a LOINC code. See [Pre-Coordination and Discovery](#pre-coordination-and-discovery).
 
 ---
 
 **Step 1: The app verifies that the server accepts the living will type**
 
-The type was selected during pre-coordination, so this step does not choose one. It confirms that the server still accepts the pre-coordinated type, for example after a server upgrade, by expanding the type value set in the incoming direction.<sup>[§][CONF-WD-08]</sup>
+The type was selected during pre-coordination, so this step does not choose one. It confirms that this provider's deployment accepts the pre-coordinated type, which the server software might support but the deployment might not have enabled, by expanding the type value set in the incoming direction.<sup>[§][CONF-WD-08]</sup>
 </div><!-- new-content -->
 
 ~~~
@@ -220,7 +220,7 @@ Content-Type: application/fhir+json
 }
 ~~~
 
-There is no `Location` header, because there is no resource to read yet. This page requires an `OperationOutcome` only on a failed write,<sup>[§][CONF-WD-06]</sup> so returning one here to explain the hold is this server's choice. A `202` is possible only for an unsolicited patient submission; a Provider Write and a Solicited Patient Write are both answered `201`.
+There is no `Location` header, because there is no resource to read yet. This page requires an `OperationOutcome` only on a failed write,<sup>[§][CONF-WD-06]</sup> so returning one here to explain the hold is this server's choice. <span class="bg-success" markdown="1">Any submission mode can receive a `202` when the server's business rules hold the document; here the hold is the provider's review policy for unsolicited submissions.</span><!-- new-content -->
 
 ---
 

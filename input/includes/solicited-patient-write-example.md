@@ -28,9 +28,9 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 <div class="bg-success" markdown="1">
 **Pre-coordination**
 
-When the app developer configured the fitness app to work with this provider's server, the developer reviewed the server's published API documentation and confirmed that it accepts activity reports as LOINC `51855-5` (Patient Note) in category `medical-history`, both from the [starter set of document types](#starter-set-of-document-types).<sup>[§][CONF-WD-07]</sup> The request the app finds in Step 1 carries the same code in `ServiceRequest.code`. See [Discovery](#discovery).
+When the app developer configured the fitness app to work with this provider's server, the developer reviewed the server's published API documentation and confirmed that it accepts activity reports as LOINC `51855-5` (Patient Note) in category `medical-history`, both from the [starter set of document types](#starter-set-of-document-types).<sup>[§][CONF-WD-07]</sup> The request the app finds in Step 1 carries the same code in `ServiceRequest.code`. See [Pre-Coordination and Discovery](#pre-coordination-and-discovery).
 
-Before submitting, the app can optionally verify that the server still accepts the pre-coordinated type, for example after a server upgrade.<sup>[§][CONF-WD-08]</sup> This is a check on the type already selected, not a way to select one, and the rest of this example omits it:
+Before submitting, the app can optionally verify that this provider's deployment accepts the pre-coordinated type, for example after an upgrade or a configuration change.<sup>[§][CONF-WD-08]</sup> This is a check on the type already selected, not a way to select one, and the rest of this example omits it:
 
 ~~~
 GET [base]/ValueSet/$expand?context=http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference#DocumentReference.type&contextDirection=incoming

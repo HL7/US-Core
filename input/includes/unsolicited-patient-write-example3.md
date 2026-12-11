@@ -22,6 +22,8 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 
 * `patient/DocumentReference.c`, the unrestricted create scope, because a forwarded document can be of any category the server accepts
 
+<span class="bg-success" markdown="1">The app works with many providers, and its configuration maps a discharge summary to LOINC `18842-5` in category `clinical-note` from the [starter set of document types](#starter-set-of-document-types). The server software might support that type while this provider's deployment has not enabled it, so before forwarding the document the app can verify that this deployment accepts it, using the same `ValueSet/$expand` request shown in [Unsolicited Patient Write Example 1](#unsolicited-patient-write) with the US Core DocumentReference Profile context.<sup>[§][CONF-WD-08]</sup> The rest of this example omits that step.</span><!-- new-content -->
+
 ---
 
 
