@@ -25,7 +25,7 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 <div class="bg-success" markdown="1">
 **Pre-coordination**
 
-When the app developer configured the app to work with this provider's server, the developer reviewed the server's published API documentation and mapped each kind of directive the app offers to a type the server accepts.<sup>[§][CONF-WD-07]</sup> For a living will, that is LOINC `86533-7` (Patient Living will) in category LOINC `42348-3` (Advance healthcare directives), both from the [starter set of document types](#starter-set-of-document-types). The patient chooses "living will" in the app; she does not pick a LOINC code. See [Discovery](#discovery).
+When the app developer configured the app to work with this provider's server, the developer reviewed the server's published API documentation and mapped each kind of directive the app offers to a type the server accepts.<sup>[§][CONF-WD-07]</sup> For a living will, that is LOINC `86533-7` (Patient Living will) in category LOINC `42348-3` (Advance healthcare directives), both from the [starter set of document types](#starter-set-of-document-types). The patient chooses "living will" in the app; she does not pick a LOINC code. See [Pre-Coordination and Discovery](#pre-coordination-and-discovery).
 
 ---
 

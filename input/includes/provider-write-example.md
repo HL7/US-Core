@@ -14,7 +14,7 @@ The example uses these values:
 * Authorizing user: `Practitioner/3a7b6461-1fa6-4ba9-adff-0a7ff6668a62` (Dr. Chris Bell)
 * Document identifier: system `http://example.org/trendview/reports`, value `rpt-202607-0042`
 
-The app and the EHR established which categories, types, MIME types, and size limits the EHR accepts during integration, so this example includes no run-time discovery step. See [Discovery](#discovery).
+The app and the EHR established which categories, types, MIME types, and size limits the EHR accepts during integration, so this example includes no run-time discovery step. See [Pre-Coordination and Discovery](#pre-coordination-and-discovery).
 
 ---
 

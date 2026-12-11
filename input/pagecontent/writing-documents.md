@@ -84,7 +84,7 @@ See the Submission Modes Section below for further guidance and examples.
 
 ---
 
-#### Discovery
+#### Pre-Coordination and Discovery
 
 <div class="bg-success" markdown="1">
 Writing a document requires the client and server to agree on the categories and types the server accepts before the client submits anything. This pre-coordination happens when an app is registered, using the documentation of the [server software](#definitions), not each time the app connects, and it applies to both provider-facing and patient-facing apps. In this guidance, run-time discovery means a client checking which of the pre-coordinated types the [deployed server](#definitions) accepts. Selecting types at connection time without prior configuration is out of scope for this guidance.
@@ -106,7 +106,7 @@ The rules on this page do not require a server to support any particular categor
 * **Starter set**: The [starter set of document types](#recommended-types) is a *preferred* list of document types for servers and app developers to use.
     * A server can support all or only some of these types.
     * A server can support other types from the [US Core DocumentReference Type] value set, or local type codes accompanied by a value set code as a translation if the concept is not covered in the starter set.
-    * For an "unspecified" document whose type cannot be determined, the [US Core DocumentReference Type] value set includes the HL7 v3 NullFlavor code `UNK` (unknown).
+    * To provide an "other" fallback for documents without a matching type within a category, servers can use the [US Core DocumentReference Type] code `UNK` (unknown).
 
   For more details, see [Document Type and Category](#document-type-and-category).
 </div><!-- new-content -->
@@ -253,7 +253,7 @@ Alternatively, to satisfy the required binding, a locally-defined coding can be 
 | <span class="bg-success" markdown="1">`administrative-document`</span><!-- new-content --> | <span class="bg-success" markdown="1">107904-5</span><!-- new-content --> | <span class="bg-success" markdown="1">Administrative information</span><!-- new-content --> |
 {:.grid}
 
-<span class="bg-success" markdown="1">When the type of a document cannot be determined, an "unspecified" document can use the HL7 v3 NullFlavor code `UNK` (unknown) from `http://terminology.hl7.org/CodeSystem/v3-NullFlavor`, which the [US Core DocumentReference Type] value set includes. A server that accepts `UNK` publishes the categories it accepts it for and how it handles these submissions, for example by routing them to a review queue.</span><!-- new-content -->
+<span class="bg-success" markdown="1">To provide an "other" fallback for documents without a matching type within a category, servers can use the HL7 v3 NullFlavor code `UNK` (unknown) from `http://terminology.hl7.org/CodeSystem/v3-NullFlavor`, which the [US Core DocumentReference Type] value set includes. A server that accepts `UNK` publishes the categories it accepts it for and how it handles these submissions, for example by routing them to a review queue.</span><!-- new-content -->
 
 ###### Type Granularity and Mapping
 
