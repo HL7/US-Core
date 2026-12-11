@@ -19,7 +19,7 @@ The app is patient-facing, so it uses a SMART standalone launch rather than the 
 
 * `patient/DocumentReference.c` to write the card, and `.rs` for the read-back. A server that supports a category-specific scope can restrict the grant to insurance documents instead, with `patient/DocumentReference.c?category=http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category|insurance-document`.<sup>[§][CONF-WD-51]</sup>
 
-The portal app is the provider's own, so the categories, types, MIME types, and size limits were settled during integration and the app needs no runtime discovery.
+The portal app is the provider's own, so the categories, types, MIME types, and size limits were settled during integration <span class="bg-success" markdown="1">against this deployment, and the app needs no verification step. See [Discovery](#discovery).</span><!-- new-content -->
 
 ---
 

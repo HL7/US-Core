@@ -4,7 +4,7 @@
 
 **Scenario**
 
-A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. <span class="bg-success" markdown="1">Her app was configured in advance with the directive types her provider accepts. Before sending the signed PDF, the app verifies that the provider still accepts the living will type.</span><!-- new-content --> The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
+A patient, Suzie Smith, has an advance healthcare directive her attorney prepared. No provider asked for it. <span class="bg-success" markdown="1">Her app was configured in advance with the directive types her provider accepts. Before sending the signed PDF, the app verifies that the provider's deployed server accepts the living will type.</span><!-- new-content --> The provider holds patient submissions for staff review before filing them, so the document is not readable or searchable on return.
 
 The example uses these values:
 
@@ -31,7 +31,7 @@ When the app developer configured the app to work with this provider's server, t
 
 **Step 1: The app verifies that the server accepts the living will type**
 
-The type was selected during pre-coordination, so this step does not choose one. It confirms that the server still accepts the pre-coordinated type, for example after a server upgrade, by expanding the type value set in the incoming direction.<sup>[§][CONF-WD-08]</sup>
+The type was selected during pre-coordination, so this step does not choose one. It confirms that this provider's deployment accepts the pre-coordinated type, which the server software might support but the deployment might not have enabled, by expanding the type value set in the incoming direction.<sup>[§][CONF-WD-08]</sup>
 </div><!-- new-content -->
 
 ~~~
