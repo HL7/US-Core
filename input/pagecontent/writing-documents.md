@@ -87,7 +87,7 @@ See the Submission Modes Section below for further guidance and examples.
 #### Pre-Coordination and Discovery
 
 <div class="bg-success" markdown="1">
-Writing a document requires the client and server to agree on the categories and types the server accepts before the client submits anything. This pre-coordination happens when an app is registered, using the documentation of the [server software](#definitions), not each time the app connects, and it applies to both provider-facing and patient-facing apps. In this guidance, run-time discovery means a client checking which of the pre-coordinated types the [deployed server](#definitions) accepts. Selecting types at connection time without prior configuration is out of scope for this guidance.
+Writing a document requires the client and server to agree on the categories and types the server accepts before the client submits anything. This pre-coordination happens when an app is registered, using the documentation of the [server software](#definitions), not each time the app connects, and it applies to both provider-facing and patient-facing apps. In this guidance, discovery means a client checking at run-time which of the pre-coordinated types the [deployed server](#definitions) accepts. Selecting types at connection time without prior configuration is out of scope for this guidance.
 </div><!-- new-content -->
 
 **Requirements**
@@ -102,7 +102,7 @@ The rules on this page do not require a server to support any particular categor
 
 <div class="bg-success" markdown="1">
 * **Pre-coordination**: The `category` and `type` codes for each kind of document an app sends are configured at the time of app registration. How this is done is an implementation detail.
-* **Run-time discovery**: A client can use `ValueSet/$expand` with `contextDirection=incoming` against the deployed server to verify that it accepts a pre-coordinated type the server software supports, and that it still accepts it after an upgrade or a configuration change. The check matters most for an Unsolicited Patient Write, where no provider request names the type. It is a check on a type already selected, not a way to select one. How a client uses the `ValueSet/$expand` operation is described on the [Clinical Notes](clinical-notes.html#using-expand) page.
+* **Discovery**: A client can use `ValueSet/$expand` with `contextDirection=incoming` against the deployed server to verify that it accepts a pre-coordinated type the server software supports, and that it still accepts it after an upgrade or a configuration change. The check matters most for an Unsolicited Patient Write, where no provider request names the type. It is a check on a type already selected, not a way to select one. How a client uses the `ValueSet/$expand` operation is described on the [Clinical Notes](clinical-notes.html#using-expand) page.
 * **Starter set**: The [starter set of document types](#recommended-types) is a *preferred* list of document types for servers and app developers to use.
     * A server can support all or only some of these types.
     * A server can support other types from the [US Core DocumentReference Type] value set, or local type codes accompanied by a value set code as a translation if the concept is not covered in the starter set.
