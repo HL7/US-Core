@@ -73,23 +73,14 @@ Servers accept only the documents that the organization will actually process or
 "Process or review" includes filing an insurance card, routing a document to a later review queue, and rejecting content the deployment cannot handle. A person does not need to inspect every submission. See the [Document Type and Category](#document-type-and-category) below for specific guidance on categories and types.
 
 <div class="bg-success" markdown="1">
-Whether a document is available on return depends on the server's business rules, not only on the submission mode. A server might hold a document for review, cosign, routing, or reconciliation before it becomes available, and returns `202 Accepted` in that case.
+Whether a document is available on return depends on the server's business rules. When the document is available through read on return, the server returns `201 Created` with a `Location` header. When the server holds the document for review, cosign, routing, or reconciliation before it becomes available, the server returns `202 Accepted`.
 
 These response codes apply to a successful write. A server rejects a write that fails its business rules, authorization, supported types, or size limits with the appropriate `4xx` code and an `OperationOutcome`.
 
-"Available through read and search" means available to readers whose authorization permits it.
-
-The response a client can typically expect depends on the submission mode:
-
-| Submission Mode | Typical Response | Available through read and search |
-| --- | --- | --- |
-| Provider Write (always solicited) | `201 Created` (`202 Accepted` when business rules hold the document) | On return, unless held |
-| Patient Solicited | `201 Created` (`202 Accepted` when business rules hold the document) | On return, unless held |
-| Patient Unsolicited | `201 Created` or `202 Accepted` | Per the documented review policy |
-{:.grid}
+"Available through read" means available to readers whose authorization permits it.
 </div><!-- new-content -->
 
-See the Submission Modes Section below for further guidance and examples.
+See the [Submission Modes](#submission-modes) section below for further guidance and examples.
 
 ---
 
@@ -207,38 +198,37 @@ The US Core DocumentReference Profile `DocumentReference.type` has a required bi
 | --- | --- | --- | --- | --- | --- |
 | 1 | Insurance Card | `insurance-document` / `identity-document` | `64290-0` | Health insurance card | `image/jpeg` `image/png` `application/pdf` |
 | 2 | Insurance Document | `insurance-document` | `64291-8` | Health insurance-related form | `application/pdf` |
-| 3 | Photo ID | `identity-document` | `72170-4` | Photographic image | `image/jpeg` `image/png` `application/pdf` |
-| 4 | Driver License | `identity-document` | `53245-7` | Driver license | `image/jpeg` `image/png` `application/pdf` |
-| 5 | Birth Certificate | `identity-document` | `71230-7` | Birth certificate | `image/jpeg` `image/png` `application/pdf` |
-| 6 | Wound Image | `medical-history` | `96184-7` | Wound care management Photographic image | `image/jpeg` `image/png` |
-| 7 | Check-in Form | `administrative-document` | `107904-5` | Administrative information | `application/pdf` |
-| 8 | Continuity of Care Document (CCD) | `patient-summary` | `34133-9` | Summary of episode note | `application/xml` |
-| 9 | International Patient Summary (IPS) | `patient-summary` | `60591-5` | Patient summary Document | `application/fhir+json` `application/fhir+xml` `application/xml` |
-| 10 | Consent Form | `administrative-document` | `59284-0` | Consent Document | `application/pdf` |
-| 11 | Medical Records | `medical-history` | `11503-0` | Medical records | `application/pdf` |
-| 12 | Medical History Form | `medical-history` | `64285-0` | Medical history screening form | `application/pdf` |
-| 13 | Study Report | `medical-history` | `47045-0` | Study report | `application/pdf` |
-| 14 | Exercise Activity | `medical-history` | `51855-5` | Patient Note<sup>1</sup> | `application/pdf` |
-| 15 | Message Attachment | `medical-history` | `103140-0` | Personal health attachment Document<sup>1</sup> | `image/jpeg` `image/png` `application/pdf` |
-| 16 | Consultation Note | `clinical-note` | `11488-4` | Consult note | `application/pdf` |
-| 17 | Discharge Summary | `clinical-note` | `18842-5` | Discharge summary | `application/pdf` |
-| 18 | History and Physical | `clinical-note` | `34117-2` | History and physical note | `application/pdf` |
-| 19 | Procedure Note | `clinical-note` | `28570-0` | Procedure note | `application/pdf` |
-| 20 | Progress Note | `clinical-note` | `11506-3` | Progress note | `application/pdf` |
-| 21 | Imaging Narrative | `clinical-note` | `18748-4` | Diagnostic imaging study | `application/pdf` |
-| 22 | Laboratory Report Narrative | `clinical-note` | `11502-2` | Laboratory report | `application/pdf` |
-| 23 | Pathology Report Narrative | `clinical-note` | `11526-1` | Pathology study | `application/pdf` |
-| 24 | Referral Note | `clinical-note` | `57133-1` | Referral note | `application/pdf` |
-| 25 | Surgical Operation Note | `clinical-note` | `11504-8` | Surgical operation note | `application/pdf` |
-| 26 | Nurse Note | `clinical-note` | `34746-8` | Nurse Note | `application/pdf` |
-| 27 | Advance Directive | LOINC `42348-3` | `42348-3` | Advance healthcare directives | `application/pdf` |
-| 28 | Mental Health Advance Directive | LOINC `42348-3` | `104144-1` | Mental health Advance directives | `application/pdf` |
-| 29 | Power of Attorney | LOINC `42348-3` | `64298-3` | Power of attorney | `application/pdf` |
-| 30 | Personal Advance Care Plan | LOINC `42348-3` | `81334-5` | Patient Personal advance care plan | `application/pdf` |
-| 31 | Living Will | LOINC `42348-3` | `86533-7` | Patient Living will | `application/pdf` |
-| 32 | Power of Attorney and Living Will | LOINC `42348-3` | `92664-2` | Power of attorney and Living will | `application/pdf` |
-| 33 | Do Not Resuscitate | LOINC `42348-3` | `84095-9` | Do not resuscitate | `application/pdf` |
-| 34 | Portable Medical Order | LOINC `42348-3` | `93037-0` | Portable medical order form | `application/pdf` |
+| 3 | Driver License | `identity-document` | `53245-7` | Driver license | `image/jpeg` `image/png` `application/pdf` |
+| 4 | Birth Certificate | `identity-document` | `71230-7` | Birth certificate | `image/jpeg` `image/png` `application/pdf` |
+| 5 | Wound Image | `medical-history` | `96184-7` | Wound care management Photographic image | `image/jpeg` `image/png` |
+| 6 | Check-in Form | `administrative-document` | `107904-5` | Administrative information | `application/pdf` |
+| 7 | Continuity of Care Document (CCD) | `patient-summary` | `34133-9` | Summary of episode note | `application/xml` |
+| 8 | International Patient Summary (IPS) | `patient-summary` | `60591-5` | Patient summary Document | `application/fhir+json` `application/fhir+xml` `application/xml` |
+| 9 | Consent Form | `administrative-document` | `59284-0` | Consent Document | `application/pdf` |
+| 10 | Medical Records | `medical-history` | `11503-0` | Medical records | `application/pdf` |
+| 11 | Medical History Form | `medical-history` | `64285-0` | Medical history screening form | `application/pdf` |
+| 12 | Study Report | `medical-history` | `47045-0` | Study report | `application/pdf` |
+| 13 | Exercise Activity | `medical-history` | `51855-5` | Patient Note<sup>1</sup> | `application/pdf` |
+| 14 | Message Attachment | `medical-history` | `103140-0` | Personal health attachment Document<sup>1</sup> | `image/jpeg` `image/png` `application/pdf` |
+| 15 | Consultation Note | `clinical-note` | `11488-4` | Consult note | `application/pdf` |
+| 16 | Discharge Summary | `clinical-note` | `18842-5` | Discharge summary | `application/pdf` |
+| 17 | History and Physical | `clinical-note` | `34117-2` | History and physical note | `application/pdf` |
+| 18 | Procedure Note | `clinical-note` | `28570-0` | Procedure note | `application/pdf` |
+| 19 | Progress Note | `clinical-note` | `11506-3` | Progress note | `application/pdf` |
+| 20 | Imaging Narrative | `clinical-note` | `18748-4` | Diagnostic imaging study | `application/pdf` |
+| 21 | Laboratory Report Narrative | `clinical-note` | `11502-2` | Laboratory report | `application/pdf` |
+| 22 | Pathology Report Narrative | `clinical-note` | `11526-1` | Pathology study | `application/pdf` |
+| 23 | Referral Note | `clinical-note` | `57133-1` | Referral note | `application/pdf` |
+| 24 | Surgical Operation Note | `clinical-note` | `11504-8` | Surgical operation note | `application/pdf` |
+| 25 | Nurse Note | `clinical-note` | `34746-8` | Nurse Note | `application/pdf` |
+| 26 | Advance Directive | LOINC `42348-3` | `42348-3` | Advance healthcare directives | `application/pdf` |
+| 27 | Mental Health Advance Directive | LOINC `42348-3` | `104144-1` | Mental health Advance directives | `application/pdf` |
+| 28 | Power of Attorney | LOINC `42348-3` | `64298-3` | Power of attorney | `application/pdf` |
+| 29 | Personal Advance Care Plan | LOINC `42348-3` | `81334-5` | Patient Personal advance care plan | `application/pdf` |
+| 30 | Living Will | LOINC `42348-3` | `86533-7` | Patient Living will | `application/pdf` |
+| 31 | Power of Attorney and Living Will | LOINC `42348-3` | `92664-2` | Power of attorney and Living will | `application/pdf` |
+| 32 | Do Not Resuscitate | LOINC `42348-3` | `84095-9` | Do not resuscitate | `application/pdf` |
+| 33 | Portable Medical Order | LOINC `42348-3` | `93037-0` | Portable medical order form | `application/pdf` |
 {:.grid}
 
 <sup>1</sup> `51855-5` Patient Note is for content the patient wrote, such as an activity report or a symptom diary. `103140-0` Personal health attachment Document is for a file the patient supplies but did not write, such as an attachment to a portal message, when no more specific type applies.
@@ -417,7 +407,7 @@ Every rule on this page applies to all three submission modes unless it appears 
 
 | Key | Rule | Actor | Provider Write | Solicited Patient Write | Unsolicited Patient Write |
 | --- | --- | --- | --- | --- | --- |
-| <span class="bg-success" markdown="1">[CONF-WD-76]</span><!-- new-content --> | <span class="bg-success" markdown="1">Respond to a successful write with `201 Created` or `202 Accepted`</span><!-- new-content --> | Server | <span class="bg-success" markdown="1">Typically `201 Created` (`202 Accepted` when business rules hold the document)</span><!-- new-content --> | <span class="bg-success" markdown="1">Typically `201 Created` (`202 Accepted` when business rules hold the document)</span><!-- new-content --> | <span class="bg-success" markdown="1">`201 Created` or `202 Accepted` per the documented review policy</span><!-- new-content --> |
+| <span class="bg-success" markdown="1">[CONF-WD-76]</span><!-- new-content --> | <span class="bg-success" markdown="1">Respond to a successful write with `201 Created` or `202 Accepted`</span><!-- new-content --> | Server | <span class="bg-success" markdown="1">`201 Created` or `202 Accepted`</span><!-- new-content --> | <span class="bg-success" markdown="1">`201 Created` or `202 Accepted`</span><!-- new-content --> | <span class="bg-success" markdown="1">`201 Created` or `202 Accepted`</span><!-- new-content --> |
 | [CONF-WD-50] | Document the review policy for patient submissions | Server | n/a | n/a | **SHALL** |
 | [CONF-WD-39] | Support `user/DocumentReference.c` or `system/DocumentReference.c`, or category-specific version(s) such as `user/DocumentReference.c?category=clinical-note` | Server | **SHALL** | n/a | n/a |
 | [CONF-WD-41], [CONF-WD-51], [CONF-WD-70] | Support `patient/DocumentReference.c`, or category-specific version(s) such as `patient/DocumentReference.c?category=clinical-note` | Server | n/a | **SHALL** | **SHALL** |
@@ -449,7 +439,7 @@ Authorization:
 - Scopes: servers **SHALL** support FHIR RESTful create using `<user|system>/DocumentReference.c`, or category-specific version(s) such as `<user|system>/DocumentReference.c?category=clinical-note`.<sup>[§][CONF-WD-39]</sup>
 
 FHIR RESTful API:
-- <span class="bg-success" markdown="1">A provider-authored document is typically available through read and search on return, and the server responds `201 Created`. A server responds `202 Accepted` when its business rules hold the document, for example pending cosign or routing. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
+- <span class="bg-success" markdown="1">A provider-authored document might be available through read and search on return, and the server responds `201 Created`. A server responds `202 Accepted` when its business rules hold the document, for example pending cosign or routing. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
 
 DocumentReference Elements:
 - The `launch/encounter` parameter that an app includes in its SMART authorization request is a candidate value for `context.encounter`.
@@ -470,8 +460,8 @@ sequenceDiagram
   App->>EHR: POST DocumentReference (application/pdf)
   alt Available on return
     EHR-->>App: 201 Created, Location
-    App->>EHR: GET DocumentReference?patient=[id]
-    EHR-->>App: Bundle including the new report
+    App->>EHR: GET DocumentReference/[id] (from Location)
+    EHR-->>App: 200 OK, the new report
     Note over EHR: The report is also available in the patient's chart
   else Held by business rules (for example, pending cosign)
     EHR-->>App: 202 Accepted
@@ -497,7 +487,7 @@ Authorization:
 FHIR RESTful API:
 
 - Servers **SHALL** make the `ServiceRequest` resources with the patient as `performer` available through read and search.<sup>[§][CONF-WD-43]</sup>
-- <span class="bg-success" markdown="1">Because the provider requested the document, servers typically make it available through read and search on return and respond `201 Created`. A server responds `202 Accepted` when its business rules hold the document. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
+- <span class="bg-success" markdown="1">Because the provider requested the document, servers might make it available through read and search on return and respond `201 Created`. A server responds `202 Accepted` when its business rules hold the document. See [Processing Expectation](#processing-expectation).</span><!-- new-content -->
 
 
 ServiceRequest Elements:

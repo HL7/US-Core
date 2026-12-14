@@ -1,6 +1,6 @@
 
 <!-- includes/solicited-patient-write-example.md -->
-<!-- Solicited Patient Write: the full interaction, pre-coordination and standalone launch through the confirmation search. -->
+<!-- Solicited Patient Write: the full interaction, pre-coordination and standalone launch through the confirmation read. -->
 
 **Scenario**
 
@@ -229,6 +229,6 @@ The response body is the created resource, with `id`, `meta.versionId`, and `met
 
 **Reads and searches**
 
-The report is available through read and search immediately, with no further action by the patient or the provider. A confirmation search takes the same form as the one in the [Provider Write](#provider-write) example, and the returned `DocumentReference` keeps the `context.related` reference, which ties the report back to the order for the clinician who asked for it.
+The report is available through read and search immediately, with no further action by the patient or the provider. <span class="bg-success" markdown="1">The app confirms the write with a read of the `Location` URL, as in the [Provider Write](#provider-write) example,</span><!-- new-content --> and the returned `DocumentReference` keeps the `context.related` reference, which ties the report back to the order for the clinician who asked for it.
 
 Next week the app repeats these steps with a new identifier and a new `context.period`, against the same standing `ServiceRequest`.
