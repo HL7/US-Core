@@ -101,7 +101,7 @@ Writing a document requires the client and server to agree on the categories and
 The rules on this page do not require a server to support any particular category, type, or MIME type. See the [Document Type and Category](#document-type-and-category) below for specific guidance on these parameters.
 
 <div class="bg-success" markdown="1">
-* **Pre-coordination**: The `category` and `type` codes for each kind of document an app sends are configured at the time of app registration. How this is done is an implementation detail.
+* **Pre-coordination**: The `category` and `type` codes for each kind of document an app sends are configured at the time of app onboarding. How this is done is an implementation detail.
 * **Discovery**: A client can use `ValueSet/$expand` with `contextDirection=incoming` against the deployed server to verify that it accepts a pre-coordinated type the server software supports, and that it still accepts it after an upgrade or a configuration change. The check matters most for an Unsolicited Patient Write, where no provider request names the type. It is a check on a type already selected, not a way to select one. How a client uses the `ValueSet/$expand` operation is described on the [Clinical Notes](clinical-notes.html#using-expand) page.
 * **Starter set**: The [starter set of document types](#recommended-types) is a *preferred* list of document types for servers and app developers to use.
     * A server can support all or only some of these types.
