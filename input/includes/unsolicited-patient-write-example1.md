@@ -220,7 +220,7 @@ Content-Type: application/fhir+json
 }
 ~~~
 
-There is no `Location` header, because there is no resource to read yet. This page requires an `OperationOutcome` only on a failed write,<sup>[§][CONF-WD-06]</sup> so returning one here to explain the hold is this server's choice. A `202` is possible only for an unsolicited patient submission; a Provider Write and a Solicited Patient Write are both answered `201`.
+There is no `Location` header, because there is no resource to read yet. This page requires an `OperationOutcome` only on a failed write,<sup>[§][CONF-WD-06]</sup> so returning one here to explain the hold is this server's choice. <span class="bg-success" markdown="1">Any submission mode can receive a `202` when the server's business rules hold the document; here the hold is the provider's review policy for unsolicited submissions.</span><!-- new-content -->
 
 ---
 

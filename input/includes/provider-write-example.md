@@ -1,6 +1,6 @@
 
 <!-- includes/provider-write-example.md -->
-<!-- Provider Write: the full interaction, SMART EHR launch through the confirmation search. -->
+<!-- Provider Write: the full interaction, SMART EHR launch through the confirmation read. -->
 
 **Scenario**
 
@@ -241,7 +241,7 @@ Every value in the submission comes from the launch context or from the report i
 
 **Step 6: The EHR accepts the document**
 
-A Provider Write is always solicited, so the response is `201 Created` with a `Location` header and the document is available through read and search without further action.<sup>[§][CONF-WD-04]</sup><sup>[§][CONF-WD-40]</sup> The `ETag` and `Last-Modified` headers are not required by this page; base FHIR asks a server to return them on a [create]({{site.data.fhir.path}}http.html#create) when it supports versioning.
+<span class="bg-success" markdown="1">The report is available through read on return, so the response is `201 Created` with a `Location` header.</span><!-- new-content --><sup>[§][CONF-WD-04]</sup> <span class="bg-success" markdown="1">Had the EHR's business rules held the report, for example pending cosign, the response would be `202 Accepted`.</span><!-- new-content --><sup>[§][CONF-WD-05]</sup> The `ETag` and `Last-Modified` headers are not required by this page; base FHIR asks a server to return them on a [create]({{site.data.fhir.path}}http.html#create) when it supports versioning.
 
 ~~~http
 HTTP/1.1 201 Created
@@ -259,12 +259,13 @@ The submission carries no `meta.security` code of `PATAST`: the content is provi
 
 ---
 
-**Step 7: The app searches for the document**
+**Step 7: The app reads the document**
 
-The app confirms the write with a search that the [US Core DocumentReference Profile] Quick Start requires servers to support.
+<div class="bg-success" markdown="1">
+The app confirms the write by reading the URL in the `Location` header from Step 6, without the `_history/1` version suffix. CONF-WD-04 makes the document available through read on return; it does not require it to appear in search results right away.<sup>[§][CONF-WD-04]</sup>
 
 ~~~
-GET [base]/DocumentReference?patient=99feede8-2c8c-4135-92d1-083576edc1f8&category=http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category|clinical-note
+GET [base]/DocumentReference/doc-rpt-202607-0042
 Authorization: Bearer i8hweunweunweofiwweoijewiwe
 Accept: application/fhir+json
 ~~~
@@ -274,51 +275,34 @@ Accept: application/fhir+json
 ~~~http
 HTTP/1.1 200 OK
 Content-Type: application/fhir+json
+ETag: W/"1"
 [other headers]
 ~~~
 
 **Response body**
 
-The new report is in the search set. Earlier notes for the patient are omitted here, and the matched resource is abbreviated.
+The resource is abbreviated.
 
 ~~~json
 {
-  "resourceType": "Bundle",
-  "type": "searchset",
-  "total": 1,
-  "link": [
+  "resourceType": "DocumentReference",
+  "id": "doc-rpt-202607-0042",
+  "status": "current",
+  "subject": {
+    "reference": "Patient/99feede8-2c8c-4135-92d1-083576edc1f8"
+  },
+  "date": "2026-07-21T15:30:00Z",
+  "content": [
     {
-      "relation": "self",
-      "url": "https://ehr.example.com/r4/DocumentReference?patient=99feede8-2c8c-4135-92d1-083576edc1f8&category=http%3A%2F%2Fhl7.org%2Ffhir%2Fus%2Fcore%2FCodeSystem%2Fus-core-documentreference-category%7Cclinical-note"
-    }
-  ],
-  "entry": [
-    {
-      "fullUrl": "https://ehr.example.com/r4/DocumentReference/doc-rpt-202607-0042",
-      "resource": {
-        "resourceType": "DocumentReference",
-        "id": "doc-rpt-202607-0042",
-        "status": "current",
-        "subject": {
-          "reference": "Patient/99feede8-2c8c-4135-92d1-083576edc1f8"
-        },
-        "date": "2026-07-21T15:30:00Z",
-        "content": [
-          {
-            "attachment": {
-              "contentType": "application/pdf",
-              "url": "/Binary/doc-rpt-202607-0042-pdf",
-              "title": "Cardiology trend report - Vanessa Reyes"
-            }
-          }
-        ]
-      },
-      "search": {
-        "mode": "match"
+      "attachment": {
+        "contentType": "application/pdf",
+        "url": "/Binary/doc-rpt-202607-0042-pdf",
+        "title": "Cardiology trend report - Vanessa Reyes"
       }
     }
   ]
 }
 ~~~
+</div><!-- new-content -->
 
 The EHR returns the attachment it stored as a `url` to a `Binary` resource rather than inline, which is its choice on read and is not governed by this page. The report is also available to the care team in the patient's chart.

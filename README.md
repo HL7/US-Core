@@ -421,7 +421,7 @@ Two columns record a judgment that no markup on the page states:
   `ALL`. `PAT` has to be set deliberately, since no single section spans the
   two patient modes.
 - `conditionality` flags a statement that carries a precondition in its text,
-  for example "when it is held for review".
+  for example "when the document is available through read on return".
 
 `mode_code_auto`, `conditionality_auto`, and `match_key` are historical columns
 left by a retired generator script. The table does not read them.

@@ -119,4 +119,4 @@ The `201` reflects this server's documented policy for the `insurance-document` 
 
 **Reads and searches**
 
-The `201` means the card is on file before the patient arrives, so a confirmation search of the form shown in the [Provider Write](#provider-write) example returns it right away and the app can show him it was received. Registration staff work it from the chart.
+The `201` means the card is on file before the patient arrives, so <span class="bg-success" markdown="1">a read of the `Location` URL, as in the [Provider Write](#provider-write) example,</span><!-- new-content --> returns it right away and the app can show him it was received. Registration staff work it from the chart.
